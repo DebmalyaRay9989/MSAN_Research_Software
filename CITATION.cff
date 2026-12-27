@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite this software and include the commit used in your analysis."
+type: software
+title: "M-SAN research software for ordinal threshold experiments"
+authors:
+  - family-names: Ray
+    given-names: Debmalya
+    affiliation: IIIT Bangalore
+repository-code: "https://github.com/DebmalyaRay9989/MSAN_Research_Software"

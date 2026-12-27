@@ -1,25 +1,51 @@
-# M-SAN research • Ordinal threshold experiments
+# M-SAN · Ordinal threshold experiments
 
-Debmalya Ray — IIIT Bangalore
+**Debmalya Ray — IIIT Bangalore**
 
-This snapshot documents exploratory threshold experiments on frozen predictions. The above-radius measure uses local normalized margins. Customer-grouped cross-fitting reuses historical observations. These experiments do not establish robustness certification or fresh holdout performance.
+How much can changing four ordinal thresholds improve the margins of a frozen five-level classifier? This repository contains the analysis code and aggregate evidence for stages 6F.3 through 6F.6B. Training data, model weights and individual predictions remain outside this snapshot.
 
-| Stage | Question |
-|---|---|
-| 6F.3 | How much vulnerability comes from interval capacity and placement? |
-| 6F.4 | What can a common threshold shift recover? |
-| 6F.5 | What changes with independent ordered offsets? |
-| 6F.6 | How do paired moves and severity constraints affect gains? |
-| 6F.6B | Which of six policies survive Pareto screening and refit checks? |
+## Verify the snapshot
 
-## Contents
+Use Python 3.13 in a clean environment. From the repository root run
 
-- `archives/` preserves all nine original ZIPs and their byte-level fingerprints in the root manifest.
-- `evidence/` contains extracted aggregate review tables, stage reports and checksums. The 6F.3 source is in its evidence directory.
-- `src/` contains the four extracted development packages. Run each stage from its own directory to isolate the historical modules.
+```shell
+python -m pip install -r requirements.txt
+python verify.py
+python audit_results.py
+```
 
-## Verification
+The first check verifies file hashes and runs 12 synthetic tests. The second reconstructs the table below and checks fold totals and reported point estimates across four model families. Both work without private data.
 
-Use Python with NumPy and pandas. The reported Windows environment used Python 3.13.11, NumPy 2.3.5 and pandas 2.2.3. From the repository root run `python verify.py` to verify the snapshot and run 12 synthetic tests. The manifest describes the initial snapshot. Intentional edits will change fingerprints.
+## What changed for Multi-radius V2?
 
-Full replay requires separately held historical inputs. Keep customer-level records, private manifests, replay arrays and checkpoints outside this repository. The original drivers refer to local paths and private archive names. Review these references, publication permissions and the manuscript review policy before making this snapshot public. No redistribution license is assigned here.
+Each row compares an optimizer with the same frozen baseline. Changes are in percentage points (pp). The last column shows correct predictions among 365 Severity 2 observations pooled across seeds. The baseline had 118 correct.
+
+| Stage | Mean above-radius change | Clean accuracy change | Severity 2 correct |
+|---|---:|---:|---:|
+| [6F.5 adaptive](evidence/6F.5/Tradeoffs.csv) | +1.100 pp | +0.187 pp | 88 |
+| [6F.6 ACPO](evidence/6F.6/Tradeoffs.csv) | +0.237 pp | +0.093 pp | 111 |
+| [6F.6B HAPO](evidence/6F.6B/Tradeoffs.csv) | +0.057 pp | +0.027 pp | 118 |
+
+The largest mean gain coincided with 30 fewer correct Severity 2 predictions. HAPO preserved the baseline count and produced a smaller overall gain. These comparisons reuse a historical cohort. They cannot establish independent generalization or a formal robustness guarantee.
+
+## Experiment design
+
+```mermaid
+flowchart TD
+    A["Frozen logits and gradient norms"] --> B["Group observations by customer"]
+    B --> C["Outer training customers"]
+    B --> D["Held-out customers"]
+    C --> E["Compare policies on inner folds"]
+    E --> F{"Eligible policy?"}
+    F -->|Yes| G["Refit thresholds and check constraints"]
+    F -->|No| H["Keep baseline"]
+    G -->|Pass| I["Evaluate on outer fold"]
+    G -->|Fail| H
+    H --> I
+    D --> I
+    I --> J["Aggregate by severity, radius and seed"]
+```
+
+The diagram shows HAPO selection. Start with [6F.3 geometry](evidence/6F.3/Methods.txt) and the [6F.4 common-shift experiment](src/6F.4/README.md) for the earlier diagnostics. The [source](src/) and [nine original archives](archives/) preserve the stage-specific implementations.
+
+[Reproducibility](REPRODUCIBILITY.md) · [Citation](CITATION.cff) · [Contributing](CONTRIBUTING.md) · [Governance](GOVERNANCE.md) · [Security](SECURITY.md) · [Conduct](CODE_OF_CONDUCT.md) · [Changes](CHANGELOG.md)
