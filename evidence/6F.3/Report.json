@@ -1,0 +1,30 @@
+{
+  "stage": "MS-05D.2D.6G.6F.3",
+  "status": "CAPACITY_ANALYSIS_COMPLETE",
+  "input_files_rechecked": 47,
+  "sample_rows": 30000,
+  "finite_rows": 9320,
+  "correct_finite": 5660,
+  "paired_rows": 6990,
+  "profile_rows": 120,
+  "partition_rows": 480,
+  "max_errors": {
+    "capacity_times_utilization": 1.1102230246251565e-16,
+    "capacity_minus_offset_cost": 1.1102230246251565e-16,
+    "6F1_snom": 3.3306690738754696e-16,
+    "6B_margin": 0.0,
+    "6B_signed_snom": 0.0,
+    "witness_rate": 1.1102230246251565e-16,
+    "paired_sum": 1.46150452851046e-16
+  },
+  "formal_certificate": false,
+  "training": false,
+  "checkpoint_replay": false,
+  "aggregate_only_output": true,
+  "source_archives": {
+    "MSAN_6G_6F_2_Review.zip": "b6f522e06347636ee4f3ba1bc15e5620bcd2ac98517b365514e9c5815aca50b7",
+    "PRIVATE_MS_05D_2D_6G_6F_1_Review.zip": "b0f043f2aaf42bf690632f5b852411d59e999d89956836dacb8d9158927b5d70",
+    "PRIVATE_MS_05D_2D_6G_6B_AOTCA_Review.zip": "2ebdfce6a6e985801dc10c7a9539fe19e8fbb35459ff3ad114ad52b6ebe49c42",
+    "PRIVATE_MS_05D_2D_6G_2E_5B_Precision_Review.zip": "fd8615abb0c7a53577cd56c4165f94b6d505321f9b14d76dd7f9708d0edcd807"
+  }
+}

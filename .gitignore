@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.env*
+.venv/
+PRIVATE*
+private/
+*.npz
+*.npy
+*.pt
+*.pth
+*.ckpt
+*.pem
+*.key
+*.zip
+!/archives/MSAN_6G_6F_*.zip

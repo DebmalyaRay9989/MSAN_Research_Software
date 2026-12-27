@@ -1,0 +1,10 @@
+{
+  "stage": "6F.5",
+  "status": "EXPLORATORY_COMPLETE",
+  "fresh_validation": false,
+  "formal_certificate": false,
+  "training": false,
+  "accuracy_tolerance": 0.0025,
+  "bootstrap": "conditional on fitted folds; not refit uncertainty",
+  "input_files": 49
+}

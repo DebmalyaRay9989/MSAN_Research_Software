@@ -1,0 +1,4 @@
+*.* text=auto eol=lf
+/archives/** -text
+/evidence/** -text
+/src/** -text

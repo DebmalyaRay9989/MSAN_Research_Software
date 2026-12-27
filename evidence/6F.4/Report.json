@@ -1,0 +1,10 @@
+{
+  "stage": "6F.4",
+  "status": "EXPLORATORY_COMPLETE",
+  "input_files": 48,
+  "fresh_validation": false,
+  "formal_certificate": false,
+  "training": false,
+  "bootstrap": "conditional on fitted crossfold shifts; not full refit uncertainty",
+  "shared_optimization": "common shift grid only"
+}

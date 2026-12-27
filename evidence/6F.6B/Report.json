@@ -1,0 +1,12 @@
+{
+  "stage": "6F.6B",
+  "status": "EXPLORATORY_COMPLETE",
+  "fresh_validation": false,
+  "formal_certificate": false,
+  "training": false,
+  "accuracy_tolerance": 0.0025,
+  "severity_tolerance": 0.01,
+  "search": "six hybrid candidate policies; finite Pareto screening; ordinal MAE constraint",
+  "bootstrap": "conditional on fitted folds; not refit uncertainty",
+  "input_files": 51
+}
