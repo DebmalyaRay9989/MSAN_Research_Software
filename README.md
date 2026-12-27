@@ -4,6 +4,8 @@
 
 How much can changing four ordinal thresholds improve the margins of a frozen five-level classifier? This repository contains the analysis code and aggregate evidence for stages 6F.3 through 6F.6B. Training data, model weights and individual predictions remain outside this snapshot.
 
+For the installable Python API and synthetic CLI demo, see the [private package guide](package/README.md).
+
 ## Verify the snapshot
 
 Use Python 3.13 in a clean environment. From the repository root run
