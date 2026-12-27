@@ -24,3 +24,24 @@ Authorized researchers need the historical input tree referenced by the stage dr
 ## Provenance
 
 The initial commit is `ecc950649ecb2602fb2f4f27bf0d14c34a8e5af5`. To inspect the original manifest use `git show ecc9506:SHA256SUMS.txt`. The documentation update refreshes the root README digest only. All stage manifests and ZIP bytes remain unchanged.
+
+## GH-07 · Historical consistency and selection audit
+
+Run these commands at the repository root after the basic verification.
+
+```shell
+python audit_history.py
+python -m unittest -v test_audit_history
+```
+
+The audit separately totals pooled and individual-seed partitions for 6F.3, checks the paired decomposition, matches all 240 oracle rows to 6F.3, and recomputes the 6F.4 trade-offs and bootstrap point estimates. It compares each later stage with the zero-penalty arm's frozen baseline counts by model, seed, fold and radius. Matching counts cannot prove customer identity or fold isolation.
+
+For HAPO the audit reads the seven recorded inner metrics for each policy. It recomputes feasibility, scores, dominance among feasible positive candidates, and the highest-scoring policy. It checks the final offsets and reported fallback against held-out counts. The three negative controls change a frontier flag, a fallback count and a policy identifier in memory.
+
+| Recorded outcome | Outer decisions |
+|---|---:|
+| No feasible positive candidate | 81 |
+| Selected candidate rejected at refit | 1 |
+| Applied nonzero offsets | 18 |
+
+The 19 inner selections led to 18 adjustments. For all 82 fallbacks, correct and above-radius counts match the baseline in every logged severity and radius. The audit checks the consistency of recorded refit outcomes. Verifying why a refit failed requires the underlying private data.
