@@ -1,6 +1,7 @@
 """Validate GH-08 source parity, distribution contents and isolated installations."""
 import hashlib
 import json
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -19,6 +20,21 @@ MODULES = ("__init__", "__main__", "adaptive", "acpo", "hapo")
 def check(ok, item):
     if not ok:
         raise ValueError(str(item))
+
+
+# These distributions contain Python source and text metadata only.
+PRIVATE_MARKERS = {
+    "Windows absolute path": rb"(?i)(?<![a-z0-9])[a-z]:[\\/]",
+    "user home directory": rb"/(?:Users|home)/[^/\s]+/",
+    "private replay archive": rb"(?i)PRIVATE_MS_[a-z0-9_]+\.zip",
+    "private key header": rb"-----BEGIN (?:[A-Z0-9 ]+ )?PRIVATE KEY-----",
+}
+
+
+def check_distribution_text(member, content):
+    for category, pattern in PRIVATE_MARKERS.items():
+        if re.search(pattern, content):
+            raise ValueError(f"{member} contains a {category}")
 
 
 def validate():
@@ -43,6 +59,8 @@ def validate():
         metadata = {NAME + ".dist-info/" + n for n in
                     ("METADATA", "WHEEL", "RECORD", "entry_points.txt", "top_level.txt")}
         check(set(names) == set(sources) | metadata, names)
+        for member in names:
+            check_distribution_text(member, z.read(member))
         for path, content in sources.items():
             check(z.read(path) == content, path)
     with tarfile.open(source) as archive:
@@ -61,6 +79,8 @@ def validate():
                 ("PKG-INFO", "SOURCES.txt", "dependency_links.txt", "entry_points.txt",
                  "requires.txt", "top_level.txt")}
         check(set(files) == set(expected) | meta, sorted(files))
+        for member, item in files.items():
+            check_distribution_text(member, archive.extractfile(item).read())
         for path, content in expected.items():
             check(archive.extractfile(files[path]).read() == content, path)
     return wheel, source
